@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (c) 2027 Kayode Okosi. Licensed under the MIT License - see LICENSE.
+# Copyright (c) 2026 Kayode Okosi. Licensed under the MIT License - see LICENSE.
 # Creates the Swarm secrets (from environment variables) if they do not exist yet, then deploys the stack.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -65,7 +65,7 @@ esac
 # Ports on the server itself: off by default (the tunnel is the way in); on with PUBLISH_PORTS=1, and always when there is no tunnel
 if [ "$TUNNEL" = none ] || [ -n "$(printenv PUBLISH_PORTS || true)" ]; then EXTRA+=(-c deploy/ports.yml); echo "Publishing ports ${APP_PORT:-8000} (app), ${GRAFANA_PORT:-3000} (Grafana), ${PROMETHEUS_PORT:-9090} (Prometheus)"; fi
 # config files: a new name whenever their content changes (Docker cannot update a config in place)
-export CONFIG_VERSION="$(cat db/init.sql monitoring/prometheus.yml monitoring/swarm/grafana-datasource.yml monitoring/grafana/provisioning/dashboards/dashboards.yml monitoring/grafana/dashboards/app.json 2>/dev/null | sha256sum | cut -c1-10)"
+export CONFIG_VERSION="$(cat db/init.sql monitoring/prometheus.yml monitoring/grafana/provisioning/alerting/alerts.yml monitoring/swarm/grafana-datasource.yml monitoring/grafana/provisioning/dashboards/dashboards.yml monitoring/grafana/dashboards/app.json 2>/dev/null | sha256sum | cut -c1-10)"
 docker stack deploy --with-registry-auth -c docker-stack.yml "${EXTRA[@]}" "$STACK"
 echo "Deployed stack $STACK. Check: docker stack services $STACK"
 # Tell the Agents Hub the public link and memory, now and every 2 minutes, and carry out its Hosting buttons (scripts/report-link.sh)

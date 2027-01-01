@@ -1,0 +1,202 @@
+# Copyright (c) 2026 Kayode Okosi. Licensed under the MIT License - see LICENSE.
+# agents-hub-monitoring: Grafana's own alerts (in Grafana: Alerting > Alert rules).
+# To change a limit, edit params, then restart Grafana or deploy again.
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: every-minute
+    folder: Alerts
+    interval: 1m
+    rules:
+      - uid: app-down
+        title: "App is down"
+        condition: B
+        data:
+          - refId: A          # the number
+            relativeTimeRange: {from: 3600, to: 0}
+            datasourceUid: prometheus
+            model:
+              refId: A
+              expr: "sum(up{job=\"app\"}) or vector(0)"
+              instant: true
+              range: false
+              intervalMs: 15000
+              maxDataPoints: 43200
+          - refId: B          # the limit
+            relativeTimeRange: {from: 3600, to: 0}
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: threshold
+              expression: A
+              datasource: {type: __expr__, uid: __expr__}
+              conditions: [{evaluator: {type: lt, params: [1]}}]
+        for: 2m
+        noDataState: Alerting
+        execErrState: Error
+        dashboardUid: "app-ai-observability-dashboard"
+        panelId: 3
+        labels: {severity: critical}
+        annotations:
+          summary: "No copy of the app has answered for 2 minutes"
+          description: "Look at the app's logs, then start the last version that worked"
+      - uid: many-errors
+        title: "Many errors"
+        condition: B
+        data:
+          - refId: A          # the number
+            relativeTimeRange: {from: 3600, to: 0}
+            datasourceUid: prometheus
+            model:
+              refId: A
+              expr: "sum by (job) (rate(app_requests_total{endpoint=\"ask\",outcome=\"error\"}[5m])) / (sum by (job) (rate(app_requests_total{endpoint=\"ask\"}[5m])) > 0)"
+              instant: true
+              range: false
+              intervalMs: 15000
+              maxDataPoints: 43200
+          - refId: B          # the limit
+            relativeTimeRange: {from: 3600, to: 0}
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: threshold
+              expression: A
+              datasource: {type: __expr__, uid: __expr__}
+              conditions: [{evaluator: {type: gt, params: [0.05]}}]
+        for: 5m
+        noDataState: OK
+        execErrState: Error
+        dashboardUid: "app-ai-observability-dashboard"
+        panelId: 14
+        labels: {severity: critical}
+        annotations:
+          summary: "More than 5% of questions fail"
+          description: "Check the AI service's status, the key and its credit"
+      - uid: slow-answers
+        title: "Slow answers"
+        condition: B
+        data:
+          - refId: A          # the number
+            relativeTimeRange: {from: 3600, to: 0}
+            datasourceUid: prometheus
+            model:
+              refId: A
+              expr: "histogram_quantile(0.95, sum by (job, le) (rate(app_request_seconds_bucket{endpoint=\"ask\"}[10m])))"
+              instant: true
+              range: false
+              intervalMs: 15000
+              maxDataPoints: 43200
+          - refId: B          # the limit
+            relativeTimeRange: {from: 3600, to: 0}
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: threshold
+              expression: A
+              datasource: {type: __expr__, uid: __expr__}
+              conditions: [{evaluator: {type: gt, params: [8]}}]
+        for: 10m
+        noDataState: OK
+        execErrState: Error
+        dashboardUid: "app-ai-observability-dashboard"
+        panelId: 15
+        labels: {severity: warning}
+        annotations:
+          summary: "1 in 20 answers takes longer than 8 seconds"
+          description: "Compare the models' speed and switch to a faster one"
+      - uid: high-ai-cost
+        title: "High AI cost"
+        condition: B
+        data:
+          - refId: A          # the number
+            relativeTimeRange: {from: 3600, to: 0}
+            datasourceUid: prometheus
+            model:
+              refId: A
+              expr: "sum by (job) (increase(llm_cost_usd_total[1h]))"
+              instant: true
+              range: false
+              intervalMs: 15000
+              maxDataPoints: 43200
+          - refId: B          # the limit
+            relativeTimeRange: {from: 3600, to: 0}
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: threshold
+              expression: A
+              datasource: {type: __expr__, uid: __expr__}
+              conditions: [{evaluator: {type: gt, params: [1]}}]
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        dashboardUid: "app-ai-observability-dashboard"
+        panelId: 17
+        labels: {severity: warning}
+        annotations:
+          summary: "More than $1 was spent on AI in the last hour"
+          description: "Look for unusual traffic and set a limit on the key"
+      - uid: answers-without-source
+        title: "Answers without a source"
+        condition: B
+        data:
+          - refId: A          # the number
+            relativeTimeRange: {from: 3600, to: 0}
+            datasourceUid: prometheus
+            model:
+              refId: A
+              expr: "sum by (job) (increase(llm_answers_total{cited=\"no\"}[30m])) / (sum by (job) (increase(llm_answers_total[30m])) >= 10)"
+              instant: true
+              range: false
+              intervalMs: 15000
+              maxDataPoints: 43200
+          - refId: B          # the limit
+            relativeTimeRange: {from: 3600, to: 0}
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: threshold
+              expression: A
+              datasource: {type: __expr__, uid: __expr__}
+              conditions: [{evaluator: {type: gt, params: [0.2]}}]
+        for: 5m
+        noDataState: OK
+        execErrState: Error
+        dashboardUid: "app-ai-observability-dashboard"
+        panelId: 22
+        labels: {severity: warning}
+        annotations:
+          summary: "More than 20% of answers give no source"
+          description: "Read some of those answers, then improve the documents or the prompt"
+      - uid: possible-attack
+        title: "Possible attack"
+        condition: B
+        data:
+          - refId: A          # the number
+            relativeTimeRange: {from: 3600, to: 0}
+            datasourceUid: prometheus
+            model:
+              refId: A
+              expr: "sum by (job) (increase(app_refusals_total{reason=\"injection\"}[15m]))"
+              instant: true
+              range: false
+              intervalMs: 15000
+              maxDataPoints: 43200
+          - refId: B          # the limit
+            relativeTimeRange: {from: 3600, to: 0}
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: threshold
+              expression: A
+              datasource: {type: __expr__, uid: __expr__}
+              conditions: [{evaluator: {type: gt, params: [5]}}]
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        dashboardUid: "app-ai-observability-dashboard"
+        panelId: 24
+        labels: {severity: warning}
+        annotations:
+          summary: "Several attempts to change how the AI works"
+          description: "Check where the traffic comes from and limit it"

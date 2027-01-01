@@ -1,4 +1,4 @@
-# Copyright (c) 2027 Kayode Okosi. Licensed under the MIT License - see LICENSE.
+# Copyright (c) 2026 Kayode Okosi. Licensed under the MIT License - see LICENSE.
 """Full-text search on OpenSearch or Elasticsearch (for example the free Aiven for OpenSearch service).
 
 Set SEARCH_URL to the service URI, e.g. https://avnadmin:PASSWORD@my-search.aivencloud.com:12345

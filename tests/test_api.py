@@ -1,4 +1,4 @@
-# Copyright (c) 2027 Kayode Okosi. Licensed under the MIT License - see LICENSE.
+# Copyright (c) 2026 Kayode Okosi. Licensed under the MIT License - see LICENSE.
 from fastapi.testclient import TestClient
 
 import app.main as main

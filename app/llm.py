@@ -1,6 +1,8 @@
-# Copyright (c) 2027 Kayode Okosi. Licensed under the MIT License - see LICENSE.
+# Copyright (c) 2026 Kayode Okosi. Licensed under the MIT License - see LICENSE.
 """Minimal client for any OpenAI-compatible chat endpoint (vLLM, OpenRouter, OpenAI, Azure OpenAI with a compatible gateway)."""
 import httpx
+
+from . import metrics
 
 
 class LLMClient:
@@ -15,6 +17,7 @@ class LLMClient:
         if self.api_key:
             headers["authorization"] = "Bearer " + self.api_key
         body = {"model": self.model, "temperature": 0.2, "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
-        r = httpx.post(self.base_url + "/chat/completions", json=body, headers=headers, timeout=self.timeout)
-        r.raise_for_status()
-        return r.json()["choices"][0]["message"]["content"]
+        with metrics.timed(self.model):
+            r = httpx.post(self.base_url + "/chat/completions", json=body, headers=headers, timeout=self.timeout)
+            r.raise_for_status()
+            return metrics.record(self.model, r.json())

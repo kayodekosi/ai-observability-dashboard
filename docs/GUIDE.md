@@ -370,7 +370,7 @@ flowchart TD
   Q -->|"unticked"| X["No copyright lines<br/>no LICENSE file"]
 ```
 
-**This repository:** Copyright (c) 2027 Kayode Okosi. Released under the **MIT License** (see `LICENSE`).
+**This repository:** Copyright (c) 2026 Kayode Okosi. Released under the **MIT License** (see `LICENSE`).
 
 To change it later: edit `LICENSE` and the first line of the files (VS Code: **Ctrl+Shift+H** to replace in all files), or push again from the hub with another choice (only if you have not changed the code yourself - see [section 8](#8-send-your-change-live)).
 
@@ -422,4 +422,4 @@ Rights are given in the hub's **Control room > users**, limited to the projects 
 | **Cloudflare link** | The public https address of the live site (a temporary one may change after a restart) |
 
 ---
-Copyright (c) 2027 Kayode Okosi.
+Copyright (c) 2026 Kayode Okosi.

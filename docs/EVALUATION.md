@@ -11,4 +11,4 @@
 Add one JSON object per line: `{"question": "...", "expect": "answer"}` or `{"question": "...", "expect": "refuse"}`. Keep at least 20 cases, including ones the assistant must refuse.
 
 ---
-Copyright (c) 2027 Kayode Okosi.
+Copyright (c) 2026 Kayode Okosi.

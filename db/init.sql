@@ -1,4 +1,4 @@
--- Copyright (c) 2027 Kayode Okosi. Licensed under the MIT License - see LICENSE.
+-- Copyright (c) 2026 Kayode Okosi. Licensed under the MIT License - see LICENSE.
 CREATE EXTENSION IF NOT EXISTS vector;
 CREATE TABLE IF NOT EXISTS documents (
   id TEXT PRIMARY KEY,

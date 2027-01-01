@@ -1,4 +1,4 @@
-# Copyright (c) 2027 Kayode Okosi. Licensed under the MIT License - see LICENSE.
+# Copyright (c) 2026 Kayode Okosi. Licensed under the MIT License - see LICENSE.
 """Reads the project's event stream with a consumer group (the Kafka consumer pattern) and handles each event.
 
 Run: python -m worker.consumer      (in the swarm: the "worker" service, started when STREAM_URL is set)

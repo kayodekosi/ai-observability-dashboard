@@ -1,10 +1,17 @@
-# Copyright (c) 2027 Kayode Okosi. Licensed under the MIT License - see LICENSE.
+# Copyright (c) 2026 Kayode Okosi. Licensed under the MIT License - see LICENSE.
+# agents-hub-monitoring: what Prometheus reads, and how often (docs/MONITORING.md). The alerts are in Grafana.
 global:
   scrape_interval: 15s
 scrape_configs:
-  - job_name: app
+  - job_name: app          # every running copy of the app
     metrics_path: /metrics/
     dns_sd_configs:
       - names: ["tasks.app", "app"]
+        type: A
+        port: 8000
+  - job_name: demo         # made-up numbers for practice; only there when monitoring/demo.yml is started
+    metrics_path: /metrics/
+    dns_sd_configs:
+      - names: ["demo"]
         type: A
         port: 8000

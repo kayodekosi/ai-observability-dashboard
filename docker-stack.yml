@@ -1,4 +1,4 @@
-# Copyright (c) 2027 Kayode Okosi. Licensed under the MIT License - see LICENSE.
+# Copyright (c) 2026 Kayode Okosi. Licensed under the MIT License - see LICENSE.
 # Docker Swarm stack: ./scripts/deploy-swarm.sh   (it creates the per-project secrets <stack>_..., then runs docker stack deploy)
 # Several projects can share one swarm: each is its own stack with its own networks, volumes and secrets, and nothing publishes ports here
 # (the Cloudflare tunnel gives the public link; deploy/ports.yml publishes ports when PUBLISH_PORTS=1).
@@ -55,6 +55,7 @@ services:
     image: grafana/grafana:11.3.1
     environment:
       - GF_SECURITY_ADMIN_PASSWORD__FILE=/run/secrets/grafana_password
+      - GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH=/var/lib/grafana/dashboards/app.json   # the dashboard opens first
       # served under /ops/grafana/ through the app's monitoring doorway: only people the Agents Hub lets in reach it, and they see the
       # dashboards straight away (viewer); sign in as admin (GRAFANA_PASSWORD) to change them
       - GF_SERVER_ROOT_URL=%(protocol)s://%(domain)s/ops/grafana/
@@ -71,6 +72,8 @@ services:
         target: /etc/grafana/provisioning/dashboards/dashboards.yml
       - source: grafana_dashboard
         target: /var/lib/grafana/dashboards/app.json
+      - source: grafana_alerts
+        target: /etc/grafana/provisioning/alerting/alerts.yml
     networks: [backend]
     deploy:
       replicas: ${MONITORING_REPLICAS:-1}
@@ -110,3 +113,4 @@ configs:
   grafana_datasource: {file: ./monitoring/swarm/grafana-datasource.yml, name: "ai-observability-dashboard_grafana_datasource_${CONFIG_VERSION:-1}"}   # Prometheus under /ops/prometheus
   grafana_dashboards: {file: ./monitoring/grafana/provisioning/dashboards/dashboards.yml, name: "ai-observability-dashboard_grafana_dashboards_${CONFIG_VERSION:-1}"}
   grafana_dashboard: {file: ./monitoring/grafana/dashboards/app.json, name: "ai-observability-dashboard_grafana_dashboard_${CONFIG_VERSION:-1}"}
+  grafana_alerts: {file: ./monitoring/grafana/provisioning/alerting/alerts.yml, name: "ai-observability-dashboard_grafana_alerts_${CONFIG_VERSION:-1}"}

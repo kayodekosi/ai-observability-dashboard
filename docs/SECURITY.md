@@ -11,4 +11,4 @@
 - Metrics may miss rare edge cases – add unit tests that simulate timeout and malformed responses.,- Dashboard overload can hide important signals – set sensible retention and use aggregation; monitor dashboard performance.,- Security of logged data – encrypt storage and restrict access; run a security scan after deployment.
 
 ---
-Copyright (c) 2027 Kayode Okosi.
+Copyright (c) 2026 Kayode Okosi.

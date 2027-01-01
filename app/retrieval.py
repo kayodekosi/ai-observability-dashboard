@@ -1,4 +1,4 @@
-# Copyright (c) 2027 Kayode Okosi. Licensed under the MIT License - see LICENSE.
+# Copyright (c) 2026 Kayode Okosi. Licensed under the MIT License - see LICENSE.
 """Stores passages with a small embedding and returns the most similar ones.
 PostgreSQL + pgvector when DATABASE_URL is set, otherwise an in-memory store (tests and quick demos).
 The hashing embedder needs no external service; replace embed() with a real embedding model for production quality."""

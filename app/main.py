@@ -1,4 +1,4 @@
-# Copyright (c) 2027 Kayode Okosi. Licensed under the MIT License - see LICENSE.
+# Copyright (c) 2026 Kayode Okosi. Licensed under the MIT License - see LICENSE.
 """AI Observability Dashboard - API service (proposed project, starter code)."""
 import json
 import logging
@@ -25,13 +25,17 @@ ROOT = Path(__file__).resolve().parent
 SYSTEM_PROMPT = (ROOT / "prompt.txt").read_text(encoding="utf-8")
 STRICT = flag("STRICT_GROUNDING", True)
 
-app = FastAPI(title="AI Observability Dashboard", version="0.1.0", description="A clear view of LLM performance and cost in real time\n\n© 2027 Kayode Okosi · MIT License",
+app = FastAPI(title="AI Observability Dashboard", version="0.1.0", description="A clear view of LLM performance and cost in real time\n\n© 2026 Kayode Okosi · MIT License",
               docs_url=None, license_info={"name": "MIT"})   # /docs: the styled page below (web/docs.html)
 app.mount("/metrics", make_asgi_app())
 app.include_router(ops.router)   # /ops/grafana/, /ops/prometheus/: only with a ticket from the Agents Hub (app/ops.py)
 REQUESTS = Counter("app_requests_total", "Requests by endpoint and outcome", ["endpoint", "outcome"])
 LATENCY = Histogram("app_request_seconds", "Request latency in seconds", ["endpoint"])
 REFUSALS = Counter("app_refusals_total", "Guardrail refusals by reason", ["reason"])
+for _o in ("ok", "refused", "error"):   # every line starts at zero, so the charts count the first event too
+    REQUESTS.labels("ask", _o)
+for _r in ("injection", "ungrounded"):
+    REFUSALS.labels(_r)
 
 store = make_store(env("DATABASE_URL"))
 _llm = None

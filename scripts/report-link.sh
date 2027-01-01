@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (c) 2027 Kayode Okosi. Licensed under the MIT License - see LICENSE.
+# Copyright (c) 2026 Kayode Okosi. Licensed under the MIT License - see LICENSE.
 # Keeps the Agents Hub up to date about this project and carries out its Hosting buttons (pause / resume, monitoring on / off).
 # Every 2 minutes (cron, added by deploy-swarm.sh through "setup") it reports the public link, whether the app runs, how much memory this
 # project uses and how much the server has left; the hub answers with what it wants. It only ever scales this project's own services.

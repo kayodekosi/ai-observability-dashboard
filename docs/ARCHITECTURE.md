@@ -73,4 +73,4 @@ sequenceDiagram
 The proposal mentions Kubernetes. The Swarm stack maps directly: each service becomes a Deployment (app with 2 replicas and a readiness probe on /health), the database a StatefulSet with a PersistentVolumeClaim, Swarm secrets become Kubernetes Secrets, and Prometheus scrapes the app Service. Start with Swarm, then convert with Helm when the cluster is ready.
 
 ---
-Copyright (c) 2027 Kayode Okosi.
+Copyright (c) 2026 Kayode Okosi.

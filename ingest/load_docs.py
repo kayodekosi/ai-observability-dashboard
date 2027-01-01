@@ -1,4 +1,4 @@
-# Copyright (c) 2027 Kayode Okosi. Licensed under the MIT License - see LICENSE.
+# Copyright (c) 2026 Kayode Okosi. Licensed under the MIT License - see LICENSE.
 """Loads every .md / .txt file in data/ into the API (one passage per paragraph)."""
 import argparse
 import pathlib

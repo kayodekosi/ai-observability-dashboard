@@ -9,4 +9,4 @@ Tick each step when its check passes.
 ## 5. Configure alerts,,Add Prometheus alert rules for thresholds; connect Alertmanager to Slack; test by injecting high latency.,,- [ ] Done,- [ ] Check passed,
 ## 6. Integrate with Agents Hub,,Expose the dashboard URL as a panel in Agents Hub and add an ingest API endpoint for custom metrics; verify the panel loads inside the Hub UI.,,- [ ] Done,- [ ] Check passed,
 ---
-Copyright (c) 2027 Kayode Okosi.
+Copyright (c) 2026 Kayode Okosi.

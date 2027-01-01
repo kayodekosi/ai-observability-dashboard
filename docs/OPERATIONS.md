@@ -30,4 +30,4 @@ Run `docker exec <db container> pg_dump -U app app > backup.sql` on a schedule a
 - `app_refusals_total{reason}` - guardrail refusals
 
 ---
-Copyright (c) 2027 Kayode Okosi.
+Copyright (c) 2026 Kayode Okosi.

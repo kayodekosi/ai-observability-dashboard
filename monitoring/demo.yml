@@ -1,0 +1,11 @@
+# Copyright (c) 2026 Kayode Okosi. Licensed under the MIT License - see LICENSE.
+# Adds made-up numbers for practice (Grafana: Data = demo). On your PC only:
+#   docker compose -f docker-compose.yml -f monitoring/demo.yml up -d --build
+services:
+  demo:
+    build: .
+    command: python /demo/demo_metrics.py
+    environment: [PYTHONPATH=/srv]
+    volumes: ["./monitoring/demo_metrics.py:/demo/demo_metrics.py:ro"]
+    healthcheck: {disable: true}
+    restart: unless-stopped

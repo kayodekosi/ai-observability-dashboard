@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (c) 2027 Kayode Okosi. Licensed under the MIT License - see LICENSE.
+# Copyright (c) 2026 Kayode Okosi. Licensed under the MIT License - see LICENSE.
 # One-time setup of a fresh Ubuntu server (for example an Oracle Cloud Always Free Ampere VM) as a one-node Docker Swarm.
 # Run on the server:  bash setup-free-vm.sh
 set -euo pipefail

@@ -1,4 +1,4 @@
-# Copyright (c) 2027 Kayode Okosi. Licensed under the MIT License - see LICENSE.
+# Copyright (c) 2026 Kayode Okosi. Licensed under the MIT License - see LICENSE.
 """Events on a Valkey (Redis-compatible) stream - a light, free stand-in for Kafka (for example the free Aiven for Valkey service).
 
 Set STREAM_URL to the service URI, e.g. rediss://default:PASSWORD@my-events.aivencloud.com:12345

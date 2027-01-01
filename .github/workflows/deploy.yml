@@ -1,4 +1,4 @@
-# Copyright (c) 2027 Kayode Okosi. Licensed under the MIT License - see LICENSE.
+# Copyright (c) 2026 Kayode Okosi. Licensed under the MIT License - see LICENSE.
 # Deploys the stack to your own Docker Swarm server over SSH. Run it from GitHub: Actions > deploy > Run workflow.
 # Needs these repository secrets (Settings > Secrets and variables > Actions):
 #   SWARM_HOST, SWARM_USER, SWARM_SSH_KEY (private key), LLM_API_KEY, GRAFANA_PASSWORD, and POSTGRES_PASSWORD or EXTERNAL_DATABASE_URL

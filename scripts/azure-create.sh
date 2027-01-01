@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (c) 2027 Kayode Okosi. Licensed under the MIT License - see LICENSE.
+# Copyright (c) 2026 Kayode Okosi. Licensed under the MIT License - see LICENSE.
 # Prepares Azure free-tier hosting for this project with the Azure CLI (run in Azure Cloud Shell, or anywhere after: az login).
 # All your projects share ONE free VM (a one-node Docker Swarm) and ONE free PostgreSQL server; each project gets its own database.
 # The first run creates the VM (Standard_B2ats_v2) and the PostgreSQL server (Burstable B1ms, 32 GB, pgvector allowed); later runs reuse them.

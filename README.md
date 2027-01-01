@@ -146,3 +146,11 @@ Python · TypeScript · Prometheus · Grafana · Langfuse · Docker Compose · K
 ## Copyright
 
 Copyright (c) 2026 Kayode Okosi. Released under the MIT License (see LICENSE).
+
+## Monitoring
+
+Prometheus and Grafana come ready to use: a dashboard for speed, cost, answer quality and health, and six alerts inside Grafana. See [docs/MONITORING.md](docs/MONITORING.md).
+
+![The monitoring dashboard, drawn from sample data](docs/dashboard.png)
+
+*Preview drawn from sample data, not real results.*

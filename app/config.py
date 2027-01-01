@@ -1,4 +1,4 @@
-# Copyright (c) 2027 Kayode Okosi. Licensed under the MIT License - see LICENSE.
+# Copyright (c) 2026 Kayode Okosi. Licensed under the MIT License - see LICENSE.
 """Settings from environment variables; a value can also come from a Docker/Swarm secret file (/run/secrets/<name>)."""
 import os
 from pathlib import Path

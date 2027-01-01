@@ -1,4 +1,4 @@
-# Copyright (c) 2027 Kayode Okosi. Licensed under the MIT License - see LICENSE.
+# Copyright (c) 2026 Kayode Okosi. Licensed under the MIT License - see LICENSE.
 """Monitoring doorway: Grafana and Prometheus at /ops/grafana/ and /ops/prometheus/ on the app's own public link, only for people the
 Agents Hub lets in. The hub signs a 2-minute ticket with OPS_KEY (this project's monitoring key, shared only with the hub) for users with
 the right; a valid ticket becomes an 8-hour session cookie. Without OPS_KEY (local runs) these addresses do not exist."""
