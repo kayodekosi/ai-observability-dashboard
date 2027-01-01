@@ -145,4 +145,4 @@ Python · TypeScript · Prometheus · Grafana · Langfuse · Docker Compose · K
 
 ## Copyright
 
-Copyright (c) 2027 Kayode Okosi. Released under the MIT License (see LICENSE).
+Copyright (c) 2026 Kayode Okosi. Released under the MIT License (see LICENSE).
