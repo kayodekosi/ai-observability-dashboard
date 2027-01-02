@@ -1,0 +1,4 @@
+# Copyright (c) 2026 Kayode Okosi. Licensed under the MIT License - see LICENSE.
+# The Quarterly Earnings Summarizer, a separate project running on the same computer on port 8001. In Grafana: Data = earnings.
+- targets: ["host.docker.internal:8001"]
+  labels: {job: earnings}

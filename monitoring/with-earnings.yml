@@ -1,0 +1,7 @@
+# Copyright (c) 2026 Kayode Okosi. Licensed under the MIT License - see LICENSE.
+# Also watches the Quarterly Earnings Summarizer, a separate project with its own repository (docs/MONITORING.md):
+#   docker compose -f docker-compose.yml -f monitoring/with-earnings.yml up -d --build
+services:
+  prometheus:
+    volumes: ["./monitoring/targets:/etc/prometheus/targets:ro"]
+    extra_hosts: ["host.docker.internal:host-gateway"]   # lets the container reach the other app's port on this computer

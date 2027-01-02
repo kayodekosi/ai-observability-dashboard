@@ -1,10 +1,9 @@
 # How it works
 
-Step 1: User configures a model endpoint. The engineer adds the LLM URL and authentication to the dashboard settings.
-Step 2: Agent sends a request. An application calls the LLM endpoint as usual.
-Step 3: Metrics collector intercepts call. A sidecar or proxy records latency, token usage and response text.
-Step 4: Data sent to storage. Collected metrics are pushed to Prometheus and a Langfuse‑style store.
-Step 5: Dashboard updates view. Grafana panels refresh, showing the new data and any triggered alerts.
-Step 6: User receives alert. If latency or hallucination rate exceeds thresholds, an email or Slack message is sent.
+Step 1: A person asks the app a question. The app finds the most similar passages and sends them to the AI model.
+Step 2: The app counts the tokens, cost, time and errors of the call, for each model.
+Step 3: The app checks the answer's sources. Each citation must exist, and every figure must be in the passage cited next to it. An answer that fails is blocked.
+Step 4: Prometheus reads these numbers every 15 seconds and stores them. It can also read other apps that publish the same numbers.
+Step 5: Grafana shows them in a dashboard and checks six alerts every minute.
 
-Tools: Python, TypeScript, Prometheus, Grafana, Langfuse, Docker Compose, Kubernetes.
+Tools: Python, FastAPI, PostgreSQL with pgvector, Prometheus, Grafana, Docker.

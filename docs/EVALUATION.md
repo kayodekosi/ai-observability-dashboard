@@ -2,9 +2,7 @@
 
 `eval/questions.jsonl` holds questions with the expected behaviour (`answer` or `refuse`). `make eval` runs them against the API and reports the pass rate and latency.
 
-## Success targets from the proposal
-
-- [ ] Latency variance stays within defined SLOs for 95% of calls.,- [ ] Cost per token is tracked and shows a downward trend after optimisations.,- [ ] Hallucination alerts drop by at least 30% after guard‑rail improvements.
+These questions only check whether the app answered or refused, so a full score does not mean that the answers are right. The source check has its own tests in `tests/test_citations.py`.
 
 ## Adding cases
 

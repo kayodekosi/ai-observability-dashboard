@@ -10,39 +10,14 @@ flowchart LR
   A --> L["LLM endpoint (OpenAI-compatible)"]
   P["Prometheus"] -- scrapes /metrics --> A
   GR["Grafana"] --> P
-  A -- traces --> O["OpenTelemetry collector"]
 ```
 
 - **app** (FastAPI): `/ask`, `/documents`, `/health`, `/metrics` and the web UI. Stateless, so Swarm can run several replicas.
-- **Guardrails** (`app/guardrails.py`): input length and prompt-injection checks before the model; grounding and empty-answer checks after it.
+- **Guardrails** (`app/guardrails.py`): input length and prompt-injection checks before the model; grounding and empty-answer checks after it. `app/citations.py` then checks citations and figures.
 - **Retriever** (`app/retrieval.py`): stores passages with a 256-dimension embedding in PostgreSQL + pgvector (or in memory for tests). The built-in hashing embedder needs no external service; swap in a real embedding model for production quality.
 - **LLM client** (`app/llm.py`): any OpenAI-compatible chat endpoint.
 - **Monitoring**: Prometheus scrapes `/metrics`; Grafana ships with a dashboard for request rate, latency and refusals.
-- **OpenTelemetry collector**: receives traces from the app.
-
-## Request flow
-
-```mermaid
-flowchart TD
-  S0["1. User configures a model endpoint"]
-  S0 --> S1
-  S1["2. Agent sends a request"]
-  S1 --> S2
-  S2["3. Metrics collector intercepts call"]
-  S2 --> S3
-  S3["4. Data sent to storage"]
-  S3 --> S4
-  S4["5. Dashboard updates view"]
-  S4 --> S5
-  S5["6. User receives alert"]
-```
-
-1. **User configures a model endpoint** - The engineer adds the LLM URL and authentication to the dashboard settings.
-2. **Agent sends a request** - An application calls the LLM endpoint as usual.
-3. **Metrics collector intercepts call** - A sidecar or proxy records latency, token usage and response text.
-4. **Data sent to storage** - Collected metrics are pushed to Prometheus and a Langfuse‑style store.
-5. **Dashboard updates view** - Grafana panels refresh, showing the new data and any triggered alerts.
-6. **User receives alert** - If latency or hallucination rate exceeds thresholds, an email or Slack message is sent.
+- **OpenTelemetry collector**: starts with the local stack, but the app does not send traces to it yet.
 
 ## Request sequence
 

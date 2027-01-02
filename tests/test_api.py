@@ -29,6 +29,8 @@ def test_answer_without_llm_returns_passages(monkeypatch):
 
 def test_answer_with_fake_llm_is_grounded(monkeypatch):
     class Fake:
+        model = "fake"
+
         def chat(self, system, user):
             assert "Context:" in user
             return "Grounded answer [1]"
@@ -40,6 +42,8 @@ def test_answer_with_fake_llm_is_grounded(monkeypatch):
 
 def test_json_reply_is_unpacked(monkeypatch):
     class Fake:
+        model = "fake"
+
         def chat(self, system, user):
             return '```json\n{"answer": "Plain words [1].", "chart": null, "safety_notes": "Not medical advice."}\n```'
 

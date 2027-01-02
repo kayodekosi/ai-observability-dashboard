@@ -1,59 +1,37 @@
 # AI Observability Dashboard
 
-> A clear view of LLM performance and cost in real time
+> See what an AI app costs, how fast it is, and whether its answers match their sources.
 
-**Status: proposed project - starter code.** This repository is the foundation of a planned project. The service already runs end to end, but it is an early version: it is not a finished product and claims no users or results.
+**Status: working prototype.** The metrics, dashboard and alerts work. It has no users yet, and the preview picture uses sample data.
 
-**Start here: [docs/GUIDE.md](docs/GUIDE.md)** - a step-by-step guide with pictures: run it on your PC, change it, put it online, open its links and monitoring.
+**More help: [docs/GUIDE.md](docs/GUIDE.md)** - a step-by-step guide to run the project, put it online and open its monitoring.
 
 ## What it does
 
-The dashboard collects data from LLM services and shows latency, cost and hallucination rates. It helps engineers and product teams spot problems quickly. The UI displays charts and alerts that anyone can read. The result is a safer, cheaper AI platform that runs smoothly.
+- **Counts every AI call**: tokens, cost, time and errors, by model (`app/metrics.py`).
+- **Checks every source** (`app/citations.py`): a citation such as `[2]` must exist, and every figure must be in the passage cited next to it. An answer that fails is blocked and counted.
+- **Shows it in Grafana**, with six alerts, including "High AI cost" and "Answers without a source".
+- **Watches other apps** that publish the same numbers, such as the [Quarterly Earnings Summarizer](https://github.com/kayodekosi/quarterly-earnings-summarizer), a separate project.
 
-**Problem.** LLM services are hard to monitor; latency spikes, high spend and hallucinations go unnoticed until they affect users.
-
-**Solution.** Gather metrics automatically and present them in an easy‑to‑read dashboard with alerts for out‑of‑range values.
-
-**Who it is for.** AI platform engineers, data scientists, product managers, and ops teams who run LLM workloads
-
-## How a request flows
-
-```mermaid
-flowchart TD
-  S0["1. User configures a model endpoint"]
-  S0 --> S1
-  S1["2. Agent sends a request"]
-  S1 --> S2
-  S2["3. Metrics collector intercepts call"]
-  S2 --> S3
-  S3["4. Data sent to storage"]
-  S3 --> S4
-  S4["5. Dashboard updates view"]
-  S4 --> S5
-  S5["6. User receives alert"]
-```
-
-1. **User configures a model endpoint** - The engineer adds the LLM URL and authentication to the dashboard settings.
-2. **Agent sends a request** - An application calls the LLM endpoint as usual.
-3. **Metrics collector intercepts call** - A sidecar or proxy records latency, token usage and response text.
-4. **Data sent to storage** - Collected metrics are pushed to Prometheus and a Langfuse‑style store.
-5. **Dashboard updates view** - Grafana panels refresh, showing the new data and any triggered alerts.
-6. **User receives alert** - If latency or hallucination rate exceeds thresholds, an email or Slack message is sent.
-
-## Architecture
+**Why the check matters.** The first version looked only for a number in brackets, so "Revenue was 999 billion [42]" counted as an answer with a source, although source 42 did not exist. That answer is now blocked, and is a test in `tests/test_citations.py`.
 
 ```mermaid
 flowchart LR
-  U(["User / client"]) --> A["app: FastAPI API + web UI"]
-  A --> G["Guardrails"]
-  A --> DB[("PostgreSQL + pgvector")]
-  A --> L["LLM endpoint (OpenAI-compatible)"]
-  P["Prometheus"] -- scrapes /metrics --> A
-  GR["Grafana"] --> P
-  A -- traces --> O["OpenTelemetry collector"]
+  Q["Question"] --> A["App: finds passages, asks the AI model"]
+  A --> C{"Sources real, figures in them?"}
+  C -- "yes" --> U["Answer shown"]
+  C -- "no" --> X["Blocked"]
+  A -- "tokens, cost, time" --> P["Prometheus"]
+  C -- "result" --> P
+  E["Other apps, e.g. Earnings Summarizer"] -- "/metrics/" --> P
+  P --> G["Grafana: dashboard and alerts"]
 ```
 
-More detail, including the request sequence: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+## Limits and next steps
+
+- The check covers citations and figures written in digits. It cannot tell whether the words around them are true.
+- The alerts show in Grafana. Sending them by e-mail or Slack needs a contact point, which you add.
+- Not built yet: tracing of single requests (for example with Langfuse or OpenTelemetry; the collector in `docker-compose.yml` receives nothing yet), and a test set that scores whether answers are right.
 
 ## Quick start (local, Docker Compose)
 
@@ -87,6 +65,7 @@ Run the stack on a free server (Azure free services with Azure PostgreSQL, Oracl
 ## Repository layout
 
 ```
+app/citations.py    checks that sources exist and contain the figures
 app/                FastAPI service (API, guardrails, retrieval, search, events, LLM client, metrics)
 worker/             event consumer (Valkey stream, consumer group)
 app/prompt.txt      system prompt of the assistant
@@ -104,31 +83,6 @@ scripts/            deploy-swarm.sh, azure-create.sh, setup-free-vm.sh, tunnel-u
 .github/workflows/  ci (tests, image for Intel + ARM) and deploy (to your swarm over SSH)
 docs/               architecture, build plan, operations, security, evaluation
 ```
-
-## Build plan
-
-- [ ] **1. Define metric schema** - Write a Prometheus exporter spec for latency, token cost and hallucination score; test with curl requests.
-- [ ] **2. Add tracing middleware** - Implement a Python/TypeScript interceptor that logs request/response pairs to Langfuse; verify logs appear in the UI.
-- [ ] **3. Set up Prometheus server** - Deploy Prometheus via Docker Compose; configure it to scrape the exporter endpoint and check the targets are healthy.
-- [ ] **4. Create Grafana dashboards** - Import a JSON dashboard showing line charts for latency, cost and a bar chart for hallucination rate; validate data appears.
-- [ ] **5. Configure alerts** - Add Prometheus alert rules for thresholds; connect Alertmanager to Slack; test by injecting high latency.
-- [ ] **6. Integrate with Agents Hub** - Expose the dashboard URL as a panel in Agents Hub and add an ingest API endpoint for custom metrics; verify the panel loads inside the Hub UI.
-
-## Planned tools
-
-Python · TypeScript · Prometheus · Grafana · Langfuse · Docker Compose · Kubernetes
-
-## Risks and checks
-
-- Metrics may miss rare edge cases – add unit tests that simulate timeout and malformed responses.,- Dashboard overload can hide important signals – set sensible retention and use aggregation; monitor dashboard performance.,- Security of logged data – encrypt storage and restrict access; run a security scan after deployment.
-
-## Success targets
-
-- Latency variance stays within defined SLOs for 95% of calls.,- Cost per token is tracked and shows a downward trend after optimisations.,- Hallucination alerts drop by at least 30% after guard‑rail improvements.
-
-## Try asking
-
-- Explain AI Observability Dashboard in simple words,- How would AI Observability Dashboard work for the organisation, step by step?,- Which tools would you use to build AI Observability Dashboard, and why?,- How would you test that AI Observability Dashboard works well?
 
 ## Configuration
 

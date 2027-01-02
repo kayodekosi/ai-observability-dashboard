@@ -258,7 +258,7 @@
       "type": "prometheus",
       "uid": "prometheus"
      },
-     "expr": "sum(increase(app_requests_total{job=\"$job\",endpoint=\"ask\"}[$__range]))",
+     "expr": "sum(increase(app_requests_total{job=\"$job\",endpoint=~\"ask|brief\"}[$__range]))",
      "legendFormat": "__auto",
      "instant": false,
      "range": true,
@@ -324,7 +324,7 @@
       "type": "prometheus",
       "uid": "prometheus"
      },
-     "expr": "100 * (1 - sum(increase(app_requests_total{job=\"$job\",endpoint=\"ask\",outcome=\"error\"}[$__range])) / (sum(increase(app_requests_total{job=\"$job\",endpoint=\"ask\"}[$__range])) > 0))",
+     "expr": "100 * (1 - sum(increase(app_requests_total{job=\"$job\",endpoint=~\"ask|brief\",outcome=\"error\"}[$__range])) / (sum(increase(app_requests_total{job=\"$job\",endpoint=~\"ask|brief\"}[$__range])) > 0))",
      "legendFormat": "__auto",
      "instant": false,
      "range": true,
@@ -398,7 +398,7 @@
       "type": "prometheus",
       "uid": "prometheus"
      },
-     "expr": "histogram_quantile(0.95, sum by (le) (rate(app_request_seconds_bucket{job=\"$job\",endpoint=\"ask\"}[$__range])))",
+     "expr": "histogram_quantile(0.95, sum by (le) (rate(app_request_seconds_bucket{job=\"$job\",endpoint=~\"ask|brief\"}[$__range])))",
      "legendFormat": "__auto",
      "instant": false,
      "range": true,
@@ -625,7 +625,7 @@
       "type": "prometheus",
       "uid": "prometheus"
      },
-     "expr": "100 * (1 - sum(increase(app_requests_total{job=\"$job\",endpoint=\"ask\",outcome=\"error\"}[$__range])) / (sum(increase(app_requests_total{job=\"$job\",endpoint=\"ask\"}[$__range])) > 0))",
+     "expr": "100 * (1 - sum(increase(app_requests_total{job=\"$job\",endpoint=~\"ask|brief\",outcome=\"error\"}[$__range])) / (sum(increase(app_requests_total{job=\"$job\",endpoint=~\"ask|brief\"}[$__range])) > 0))",
      "legendFormat": "__auto",
      "instant": true,
      "range": false,
@@ -698,7 +698,7 @@
       "type": "prometheus",
       "uid": "prometheus"
      },
-     "expr": "histogram_quantile(0.5, sum by (le) (rate(app_request_seconds_bucket{job=\"$job\",endpoint=\"ask\"}[$__range])))",
+     "expr": "histogram_quantile(0.5, sum by (le) (rate(app_request_seconds_bucket{job=\"$job\",endpoint=~\"ask|brief\"}[$__range])))",
      "legendFormat": "Typical (half are faster)",
      "instant": true,
      "range": false,
@@ -710,7 +710,7 @@
       "type": "prometheus",
       "uid": "prometheus"
      },
-     "expr": "histogram_quantile(0.95, sum by (le) (rate(app_request_seconds_bucket{job=\"$job\",endpoint=\"ask\"}[$__range])))",
+     "expr": "histogram_quantile(0.95, sum by (le) (rate(app_request_seconds_bucket{job=\"$job\",endpoint=~\"ask|brief\"}[$__range])))",
      "legendFormat": "Slowest 5% (p95)",
      "instant": true,
      "range": false,
@@ -722,7 +722,7 @@
       "type": "prometheus",
       "uid": "prometheus"
      },
-     "expr": "histogram_quantile(0.99, sum by (le) (rate(app_request_seconds_bucket{job=\"$job\",endpoint=\"ask\"}[$__range])))",
+     "expr": "histogram_quantile(0.99, sum by (le) (rate(app_request_seconds_bucket{job=\"$job\",endpoint=~\"ask|brief\"}[$__range])))",
      "legendFormat": "Slowest 1% (p99)",
      "instant": true,
      "range": false,
@@ -839,7 +839,7 @@
       "type": "prometheus",
       "uid": "prometheus"
      },
-     "expr": "60 * sum by (outcome) (rate(app_requests_total{job=\"$job\",endpoint=\"ask\"}[$__rate_interval]))",
+     "expr": "60 * sum by (outcome) (rate(app_requests_total{job=\"$job\",endpoint=~\"ask|brief\"}[$__rate_interval]))",
      "legendFormat": "{{outcome}}",
      "instant": false,
      "range": true,
@@ -966,7 +966,7 @@
       "type": "prometheus",
       "uid": "prometheus"
      },
-     "expr": "histogram_quantile(0.5, sum by (le) (rate(app_request_seconds_bucket{job=\"$job\",endpoint=\"ask\"}[$__rate_interval])))",
+     "expr": "histogram_quantile(0.5, sum by (le) (rate(app_request_seconds_bucket{job=\"$job\",endpoint=~\"ask|brief\"}[$__rate_interval])))",
      "legendFormat": "typical",
      "instant": false,
      "range": true,
@@ -978,7 +978,7 @@
       "type": "prometheus",
       "uid": "prometheus"
      },
-     "expr": "histogram_quantile(0.95, sum by (le) (rate(app_request_seconds_bucket{job=\"$job\",endpoint=\"ask\"}[$__rate_interval])))",
+     "expr": "histogram_quantile(0.95, sum by (le) (rate(app_request_seconds_bucket{job=\"$job\",endpoint=~\"ask|brief\"}[$__rate_interval])))",
      "legendFormat": "slowest 5%",
      "instant": false,
      "range": true,
@@ -990,7 +990,7 @@
       "type": "prometheus",
       "uid": "prometheus"
      },
-     "expr": "histogram_quantile(0.99, sum by (le) (rate(app_request_seconds_bucket{job=\"$job\",endpoint=\"ask\"}[$__rate_interval])))",
+     "expr": "histogram_quantile(0.99, sum by (le) (rate(app_request_seconds_bucket{job=\"$job\",endpoint=~\"ask|brief\"}[$__rate_interval])))",
      "legendFormat": "slowest 1%",
      "instant": false,
      "range": true,

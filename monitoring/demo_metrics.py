@@ -32,8 +32,9 @@ def one_request():
     REQUESTS.labels("ask", "ok" if ok else "error").inc()
     if ok:
         tin, tout = random.randint(200, 500), random.randint(30, 120)
-        metrics.record(name, {"choices": [{"message": {"content": "" if random.random() < unsourced else "[1]"}}],
+        metrics.record(name, {"choices": [{"message": {"content": "made-up answer"}}],
                               "usage": {"prompt_tokens": tin, "completion_tokens": tout, "cost": (tin * pin + tout * pout) / 1e6}})
+        metrics.checked(name, random.random() >= unsourced)
 
 
 if __name__ == "__main__":

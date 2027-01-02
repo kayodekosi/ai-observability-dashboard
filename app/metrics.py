@@ -3,7 +3,6 @@
 
 Cost: services such as OpenRouter return the real cost with each answer. For a service that does not, set
 LLM_PRICE_IN and LLM_PRICE_OUT (US dollars per million tokens) in .env and the cost is worked out from the tokens."""
-import re
 import time
 from contextlib import contextmanager
 
@@ -15,7 +14,7 @@ CALLS = Counter("llm_requests_total", "Calls to the AI model by result", ["model
 SECONDS = Histogram("llm_request_seconds", "Time the AI model takes to answer", ["model"], buckets=(0.25, 0.5, 1, 1.5, 2, 3, 4, 6, 8, 12, 20, 30, 60))
 TOKENS = Counter("llm_tokens_total", "Tokens read (input) and written (output)", ["model", "kind"])
 COST = Counter("llm_cost_usd_total", "Cost of the AI calls in US dollars", ["model"])
-ANSWERS = Counter("llm_answers_total", "Answers by whether they point to a source such as [1]", ["model", "cited"])
+ANSWERS = Counter("llm_answers_total", "Answers by whether their sources passed the check in app/citations.py", ["model", "cited"])
 
 
 def ready(model: str) -> None:
@@ -38,7 +37,7 @@ def price(name: str) -> float:
 
 
 def record(model: str, data: dict) -> str:
-    """Counts the tokens, cost and sources of one answer, and returns its text."""
+    """Counts the tokens and cost of one answer, and returns its text. Its sources are counted by checked()."""
     text = data["choices"][0]["message"]["content"]
     usage = data.get("usage") or {}
     tin, tout = usage.get("prompt_tokens") or 0, usage.get("completion_tokens") or 0
@@ -48,8 +47,12 @@ def record(model: str, data: dict) -> str:
     if not isinstance(cost, (int, float)):
         cost = (tin * price("LLM_PRICE_IN") + tout * price("LLM_PRICE_OUT")) / 1e6
     COST.labels(model).inc(max(0.0, cost))
-    ANSWERS.labels(model, "yes" if re.search(r"\[\d+\]", text or "") else "no").inc()
     return text
+
+
+def checked(model: str, cited: bool) -> None:
+    """Counts one answer after app/citations.py has compared it with the passages the model was given."""
+    ANSWERS.labels(model, "yes" if cited else "no").inc()
 
 
 @contextmanager

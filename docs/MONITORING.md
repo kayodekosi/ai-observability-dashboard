@@ -49,6 +49,16 @@ To change the dashboard, sign in to Grafana as `admin` with `GRAFANA_PASSWORD` f
 
 On a very small server (1 GB) monitoring can be left out with `MONITORING_REPLICAS=0`. The made-up numbers are never deployed.
 
+## Watch another app too
+
+The dashboard can also show the [Quarterly Earnings Summarizer](https://github.com/kayodekosi/quarterly-earnings-summarizer). The two stay separate projects; this one only reads the numbers that the other publishes.
+
+1. In the earnings project: `APP_PORT=8001 docker compose up -d --build app`
+2. Here: `docker compose -f docker-compose.yml -f monitoring/with-earnings.yml up -d --build`
+3. At http://localhost:9090/targets, **earnings** should say **UP**. In Grafana choose **Data = earnings**.
+
+To add any other app, copy `monitoring/targets/earnings.yml` and change the port and the name. It must publish the same metrics (`app/metrics.py`).
+
 ## What the dashboard shows
 
 | Section | What it tells you | Good looks like |
@@ -60,7 +70,7 @@ On a very small server (1 GB) monitoring can be left out with `MONITORING_REPLIC
 | Quality and safety | answers without a source, and why requests were refused | under 10% without a source |
 | Service health | copies running, processor and memory | steady lines |
 
-**About "answers without a source":** the app asks the model to point to its source, such as [1]. An answer with no source is a warning sign of a made-up answer (a "hallucination"), not proof. Checking answers properly needs a test set: see `eval/`.
+**About "answers without a source":** the app compares each answer with the passages it was given (`app/citations.py`). It counts here when it has no source, points to one that does not exist, or has a figure that its source does not contain. The last two are also blocked. The check covers figures, not the truth of the words around them: for that you need a test set, see `eval/`.
 
 ## Alerts
 
@@ -89,4 +99,6 @@ The alerts are Grafana's own. Grafana checks them every minute and shows them on
 | `monitoring/prometheus.yml` | what Prometheus reads |
 | `monitoring/grafana/dashboards/app.json` | the dashboard |
 | `monitoring/grafana/provisioning/alerting/alerts.yml` | Grafana's alerts and their limits |
+| `app/citations.py` | checks the sources of each answer |
+| `monitoring/with-earnings.yml`, `targets/` | adds the earnings project |
 | `monitoring/demo.yml`, `demo_metrics.py` | made-up numbers for practice |

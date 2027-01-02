@@ -49,7 +49,7 @@ groups:
             datasourceUid: prometheus
             model:
               refId: A
-              expr: "sum by (job) (rate(app_requests_total{endpoint=\"ask\",outcome=\"error\"}[5m])) / (sum by (job) (rate(app_requests_total{endpoint=\"ask\"}[5m])) > 0)"
+              expr: "sum by (job) (rate(app_requests_total{endpoint=~\"ask|brief\",outcome=\"error\"}[5m])) / (sum by (job) (rate(app_requests_total{endpoint=~\"ask|brief\"}[5m])) > 0)"
               instant: true
               range: false
               intervalMs: 15000
@@ -81,7 +81,7 @@ groups:
             datasourceUid: prometheus
             model:
               refId: A
-              expr: "histogram_quantile(0.95, sum by (job, le) (rate(app_request_seconds_bucket{endpoint=\"ask\"}[10m])))"
+              expr: "histogram_quantile(0.95, sum by (job, le) (rate(app_request_seconds_bucket{endpoint=~\"ask|brief\"}[10m])))"
               instant: true
               range: false
               intervalMs: 15000

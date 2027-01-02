@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 from .config import env, flag
 from .guardrails import Refusal, check_input, check_output, redact
 from .llm import LLMClient
-from . import events, ops, search
+from . import citations, events, metrics, ops, search
 from .retrieval import make_store
 
 log = logging.getLogger("app")
@@ -34,7 +34,7 @@ LATENCY = Histogram("app_request_seconds", "Request latency in seconds", ["endpo
 REFUSALS = Counter("app_refusals_total", "Guardrail refusals by reason", ["reason"])
 for _o in ("ok", "refused", "error"):   # every line starts at zero, so the charts count the first event too
     REQUESTS.labels("ask", _o)
-for _r in ("injection", "ungrounded"):
+for _r in ("injection", "ungrounded", "bad_citation", "unsupported_figure"):
     REFUSALS.labels(_r)
 
 store = make_store(env("DATABASE_URL"))
@@ -100,6 +100,12 @@ def ask(body: AskIn):
                 raise Refusal("ungrounded", "I don't have enough information in my sources to answer that reliably.")
             answer = llm.chat(SYSTEM_PROMPT, f"Context:\n{context}\n\nQuestion: {question}\n\nAnswer using only the context and cite passages like [1].")
         answer, chart, notes = unpack(answer)
+        if llm is not None:
+            result = citations.check(answer, [p.text for p in passages])
+            metrics.checked(llm.model, result.cited)
+            if STRICT and not result.ok:
+                log.warning("ask rid=%s blocked reason=%s %s", rid, result.reason, "; ".join(result.details)[:300])
+                raise Refusal(result.reason, "I drafted an answer, but it did not match my sources, so I have not shown it. Please rephrase the question.")
         answer = check_output(answer, sources, STRICT and llm is not None)
         REQUESTS.labels("ask", "ok").inc()
         log.info("ask rid=%s ok sources=%d", rid, len(sources))

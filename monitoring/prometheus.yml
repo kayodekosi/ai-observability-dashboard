@@ -15,3 +15,7 @@ scrape_configs:
       - names: ["demo"]
         type: A
         port: 8000
+  - job_name: other-apps   # separate projects that publish the same numbers; only there when a file is added (monitoring/with-earnings.yml)
+    metrics_path: /metrics/
+    file_sd_configs:
+      - files: ["/etc/prometheus/targets/*.yml"]
