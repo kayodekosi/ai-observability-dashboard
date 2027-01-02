@@ -96,3 +96,9 @@ def test_search_and_events_use_the_services_when_set(monkeypatch):
     assert r["backend"] == "opensearch" and r["results"][0]["id"] == "a"
     assert ("put", f"/{search.INDEX}/_doc/d1") in calls and any(x[0] == "xadd" and x[2] == "document.added" for x in calls)
     assert c.get("/health").json()["events"] == "valkey-stream"
+
+
+def test_main_page_has_its_animation():
+    c = TestClient(main.app)
+    assert "/story.gif" in c.get("/").text
+    assert c.get("/story.gif").headers["content-type"] == "image/gif" and c.get("/story.png").status_code == 200

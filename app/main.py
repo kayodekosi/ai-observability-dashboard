@@ -183,6 +183,16 @@ def home():
     return FileResponse(ROOT.parent / "web" / "index.html")
 
 
+@app.get("/story.gif", include_in_schema=False)
+def story():
+    return FileResponse(ROOT.parent / "web" / "story.gif")
+
+
+@app.get("/story.png", include_in_schema=False)
+def story_still():
+    return FileResponse(ROOT.parent / "web" / "story.png")
+
+
 @app.get("/docs", include_in_schema=False)
 def docs():
     """The API reference: Swagger UI in the project's own design (web/docs.html), reading /openapi.json."""

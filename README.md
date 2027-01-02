@@ -2,6 +2,24 @@
 
 > See what an AI app costs, how fast it is, and whether its answers match their sources.
 
+## The problem, and how this project solves it
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="web/story.png">
+  <img src="web/story.gif" alt="Animation. The problem: an AI service can cost too much, be too slow or make things up without anyone seeing it. The solution: a dashboard that counts every call, checks each answer against its source and raises alerts." width="100%">
+</picture>
+
+<details>
+<summary><b>Read it instead</b></summary>
+
+- **The problem:** Many companies let AI answer questions, but it is hard to see how well it is doing. It can cost too much, be too slow, or make things up. People often find out late, from a big bill or an unhappy customer.
+- **The idea:** This project works like a car's dashboard, but for AI. It counts every AI call and shows the cost, the speed, and the answers that have no proof.
+- **The check:** Each answer is compared with the source the AI says it used. If the source does not exist, or does not contain the number, the answer is blocked.
+- **The alert:** When something crosses a limit, such as the cost, an alert appears.
+- **The result:** Problems show up on one screen, so the team can act sooner.
+
+</details>
+
 **Status: working prototype.** The metrics, dashboard and alerts work. It has no users yet, and the preview picture uses sample data.
 
 **More help: [docs/GUIDE.md](docs/GUIDE.md)** - a step-by-step guide to run the project, put it online and open its monitoring.
@@ -108,3 +126,5 @@ Prometheus and Grafana come ready to use: a dashboard for speed, cost, answer qu
 ![The monitoring dashboard, drawn from sample data](docs/dashboard.png)
 
 *Preview drawn from sample data, not real results.*
+
+The animation (web/story.gif and web/story.png) is not covered by the MIT License: copyright (c) 2026 Kayode Okosi, all rights reserved.

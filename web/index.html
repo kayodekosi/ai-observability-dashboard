@@ -58,6 +58,9 @@ textarea:focus{border-color:var(--a2);box-shadow:0 0 0 4px rgba(124,58,237,.14)}
 .f{padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}.f b{display:block;margin-bottom:4px}.f small{color:var(--muted)}
 footer{margin-top:30px;text-align:center;color:var(--muted);font-size:.8rem;display:flex;gap:6px 14px;justify-content:center;flex-wrap:wrap}
 @media (max-width:560px){.bubble{max-width:92%}.hero{padding-top:28px}#log{max-height:62vh}.send .t{display:none}}
+.story{padding:20px}.story h2{margin:0 0 12px;font-size:1.2rem;text-align:center}.story img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.story .row{display:flex;gap:14px;align-items:flex-start;margin-top:12px}.story button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
+.story button:focus-visible,.story summary:focus-visible{outline:3px solid var(--a2);outline-offset:2px}.story details{flex:1;font-size:.95rem}.story summary{cursor:pointer;font-weight:600;padding:7px 0}.story dt{font-weight:700;margin-top:8px}.story dd{margin:0;color:var(--muted)}
 </style></head>
 <body><div class="wrap">
 <header class="top">
@@ -65,9 +68,14 @@ footer{margin-top:30px;text-align:center;color:var(--muted);font-size:.8rem;disp
   <nav class="navr"><span class="pill" id="health" title="Live status from /health"><span class="dot"></span><span>Checking…</span></span><a class="lnk" href="/docs">API docs</a></nav>
 </header>
 <section class="hero">
-  <span class="badge">Proposed project · starter code</span>
+  <span class="badge">Working prototype</span>
   <h1>AI Observability Dashboard</h1>
   <p class="tag">A clear view of LLM performance and cost in real time</p>
+</section>
+<section class="card story" aria-labelledby="sh">
+  <h2 id="sh">The problem, and how this project solves it</h2>
+  <img id="story" src="/story.gif" width="960" height="540" alt="Animation. The problem: an AI service can cost too much, be too slow or make things up without anyone seeing it. The solution: a dashboard that counts every call, checks each answer against its source and raises alerts.">
+  <div class="row"><button type="button" id="spause">Pause</button><details><summary>Read it instead</summary><dl><dt>The problem</dt><dd>Many companies let AI answer questions, but it is hard to see how well it is doing. It can cost too much, be too slow, or make things up. People often find out late, from a big bill or an unhappy customer.</dd><dt>The idea</dt><dd>This project works like a car's dashboard, but for AI. It counts every AI call and shows the cost, the speed, and the answers that have no proof.</dd><dt>The check</dt><dd>Each answer is compared with the source the AI says it used. If the source does not exist, or does not contain the number, the answer is blocked.</dd><dt>The alert</dt><dd>When something crosses a limit, such as the cost, an alert appears.</dd><dt>The result</dt><dd>Problems show up on one screen, so the team can act sooner.</dd></dl></details></div>
 </section>
 <section class="card" aria-label="Ask the project">
   <div id="log" aria-live="polite">
@@ -81,7 +89,7 @@ footer{margin-top:30px;text-align:center;color:var(--muted);font-size:.8rem;disp
   <div class="hint">Enter to ask · Shift+Enter for a new line</div>
 </section>
 <section class="feat">
-  <div class="f"><b>Grounded answers</b><small>Every answer cites the passages it used; with nothing to cite, it says so.</small></div>
+  <div class="f"><b>Grounded answers</b><small>Every answer cites the passages it used; an answer with a figure that is not in its source is blocked.</small></div>
   <div class="f"><b>Built to run</b><small>FastAPI, Docker Swarm, a vector store, monitoring and automatic deploys.</small></div>
   <div class="f"><b>Open API</b><small>Everything on this page is also an API: see <a href="/docs">API docs</a>.</small></div>
 </section>
@@ -133,6 +141,13 @@ footer{margin-top:30px;text-align:center;color:var(--muted);font-size:.8rem;disp
   document.getElementById('f').onsubmit = function (e) { e.preventDefault(); var v = q.value; ask(v); };
   q.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(q.value); } });
   Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (c) { c.onclick = function () { q.value = c.textContent; grow(); ask(c.textContent); }; });
+  // the animation: can be paused, and starts paused for people who ask their device for less motion
+  (function () {
+    var img = document.getElementById('story'), b = document.getElementById('spause'), on = true;
+    function set(v) { on = v; img.src = v ? '/story.gif' : '/story.png'; b.textContent = v ? 'Pause' : 'Play'; }
+    b.onclick = function () { set(!on); };
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) set(false);
+  })();
   // live status pill from /health
   fetch('/health').then(function (r) { return r.json(); }).then(function (h) {
     var p = document.getElementById('health'), ok = h.status === 'ok';
